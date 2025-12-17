@@ -1,15 +1,10 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
 )
-
-type helloWorldResponse struct {
-	Message string
-}
 
 func main() {
 	port := 8080
@@ -20,10 +15,5 @@ func main() {
 }
 
 func helloWorldHandler(w http.ResponseWriter, r *http.Request) {
-	response := helloWorldResponse{Message: "Hello world!"}
-	data, err := json.Marshal(response)
-	if err != nil {
-		panic("Oops!")
-	}
-	fmt.Fprint(w, string(data))
+	fmt.Fprint(w, "Hello world!\n")
 }
